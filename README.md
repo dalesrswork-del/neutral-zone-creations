@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Neutral Zone Creations
 
-## Getting Started
+Neutral Zone Creations is a custom boutique gifting website for personalized gifts, seasonal collections, team orders, teacher gifts, sports mom favorites, and thoughtful everyday occasions.
 
-First, run the development server:
+## Tech Stack
+
+- Next.js
+- Tailwind CSS
+- Vercel-ready
+
+## Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editable Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Most editable site content lives in:
 
-## Learn More
+```text
+data/content/siteContent.ts
+```
 
-To learn more about Next.js, take a look at the following resources:
+This file includes homepage copy, announcements, promo banners, campaign slots, seasonal presets, collection data, product data, internal launch checklists, and AI-friendly owner notes.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Images
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Place final image assets in these folders:
 
-## Deploy on Vercel
+```text
+public/images/hero
+public/images/collections
+public/images/products
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Update the matching `imagePath`, `imageAlt`, and `imageAvailable` fields in `data/content/siteContent.ts` when real images are added.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Product Sales Channels
+
+Products support these `salesChannel` values:
+
+- `website`: links to a local product detail page.
+- `etsy`: links directly to Etsy.
+- `both`: shows both website details and Etsy links.
+- `coming-soon`: displays as coming soon without a purchase/detail link.
+
+Do not use placeholder `href="#"` links for products.
+
+## Seasonal Updates
+
+Seasonal homepage behavior is controlled in `data/content/siteContent.ts`.
+
+Useful structures include:
+
+- `seasonalHomepageSettings`
+- `seasonalHomepagePresets`
+- `contentPreviewSettings`
+- `homepageCampaignSlots`
+- `seasonalLaunchChecklist`
+- `launchReadiness`
+
+These structures are designed to be AI-friendly and owner-friendly, so seasonal copy, preview products, campaign slots, archived products, and launch readiness notes can be updated without changing homepage components.
+
+Archived products should stay in data for reference, but should remain hidden from public homepage and collection views.
+
+## GitHub Backup Steps
+
+Use these steps when you are ready to back up the project to GitHub.
+
+1. Create a new empty repository on GitHub.
+
+   Do not add a README, `.gitignore`, or license on GitHub if this project already has those files locally.
+
+2. Open a terminal in the project folder.
+
+   ```bash
+   cd path/to/neutral-zone-creations
+   ```
+
+3. Run `git init` if the project is not already a Git repository.
+
+   ```bash
+   git init
+   ```
+
+4. Add the project files.
+
+   ```bash
+   git add .
+   ```
+
+5. Commit the changes.
+
+   ```bash
+   git commit -m "Prepare Neutral Zone Creations website for backup"
+   ```
+
+6. Connect the GitHub remote repository.
+
+   Replace `YOUR-USERNAME` and `YOUR-REPOSITORY-NAME` with the GitHub repository details.
+
+   ```bash
+   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY-NAME.git
+   ```
+
+7. Push the project to GitHub.
+
+   ```bash
+   git branch -M main
+   git push -u origin main
+   ```
